@@ -6,8 +6,7 @@ HEADLINE = os.getenv("HEADLINE", "Software developer")
 YEAR = dt.datetime.now(dt.timezone.utc).year
 Q = """query($u:String!,$f:DateTime!,$t:DateTime!){user(login:$u){name
 contributionsCollection(from:$f,to:$t){contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}
-repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){totalCount nodes{stargazerCount languages(first:10){edges{size node{name}}}}}}}}"""
-
+repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){totalCount nodes{stargazerCount languages(first:10){edges{size node{name}}}}}}}"""
 def fetch():
     if "--demo" in sys.argv:
         start = dt.date(YEAR, 1, 1)
